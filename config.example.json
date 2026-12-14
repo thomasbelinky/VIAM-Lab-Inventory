@@ -1,0 +1,6 @@
+{
+  "snipeit_url": "https://your-snipeit-instance.example.com",
+  "snipeit_api_token": "env:SNIPEIT_API_TOKEN",
+  "snipeit_verify_tls": true,
+  "backup_keep": 30
+}

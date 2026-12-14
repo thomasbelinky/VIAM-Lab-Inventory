@@ -1,0 +1,17 @@
+# secrets
+config.json
+.env
+
+# data the app writes: each machine keeps its own, never commit it
+*.db
+*.db-journal
+backups/
+history/
+
+# local clutter
+__pycache__/
+*.pyc
+.DS_Store
+
+# written by auto-update.sh after a failed update
+.auto-update-failed

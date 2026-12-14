@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lab Inventory</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header>
+  <h1>Lab Inventory</h1>
+  <div class="sub">Adjust stock counts directly &mdash; changes are written straight to Snipe-IT.</div>
+</header>
+<div class="toolbar">
+  <input id="search" type="text" placeholder="Filter by name, category, or location&hellip;" />
+  <button id="viewListBtn" class="btn active">List</button>
+  <button id="viewGridBtn" class="btn">Quick view</button>
+  <button id="bulkBtn" class="btn" title="Adjust many quantities, then save them all at once">Bulk edit</button>
+  <button id="addBtn" class="btn primary">+ Add new</button>
+  <button id="importBtn" class="btn">Import CSV</button>
+  <button id="exportBtn" class="btn">Export CSV</button>
+  <button id="refresh" class="btn">Refresh</button>
+</div>
+<main id="list"></main>
+<div id="toast"></div>
+<div id="bulkBar">
+  <span id="bulkSummary"></span>
+  <button class="btn" id="bulkDiscard">Discard all</button>
+  <button class="btn primary" id="bulkApply">Apply all</button>
+</div>
+<input type="file" id="importFileInput" accept=".csv" />
+<input type="file" id="photoFileInput" accept="image/*" />
+
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <h2>Add new consumable</h2>
+    <div class="field">
+      <label>Name *</label>
+      <input id="f-name" type="text" placeholder="e.g. Cat6 6ft cable" />
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Category *</label>
+        <input id="f-category" list="dl-category" type="text" />
+        <datalist id="dl-category"></datalist>
+      </div>
+      <div class="field">
+        <label>Manufacturer</label>
+        <input id="f-manufacturer" list="dl-manufacturer" type="text" />
+        <datalist id="dl-manufacturer"></datalist>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Model No.</label>
+        <input id="f-model" type="text" />
+      </div>
+      <div class="field">
+        <label>Location</label>
+        <input id="f-location" list="dl-location" type="text" />
+        <datalist id="dl-location"></datalist>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Starting quantity</label>
+        <input id="f-qty" type="number" min="0" value="0" />
+      </div>
+      <div class="field">
+        <label>Min. qty (reorder alert)</label>
+        <input id="f-min" type="number" min="0" />
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Unit cost</label>
+        <input id="f-cost" type="number" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label>Supplier</label>
+        <input id="f-supplier" list="dl-supplier" type="text" />
+        <datalist id="dl-supplier"></datalist>
+      </div>
+    </div>
+    <div class="field">
+      <label>Notes</label>
+      <textarea id="f-notes" rows="2"></textarea>
+    </div>
+    <div class="field">
+      <label>Photo (optional)</label>
+      <input id="f-photo" type="file" accept="image/*" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn" id="cancelAdd">Cancel</button>
+      <button class="btn primary" id="submitAdd">Add consumable</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <h2>Edit consumable</h2>
+    <div class="field">
+      <label>Name *</label>
+      <input id="e-name" type="text" />
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Category *</label>
+        <input id="e-category" list="dl-category" type="text" />
+      </div>
+      <div class="field">
+        <label>Manufacturer</label>
+        <input id="e-manufacturer" list="dl-manufacturer" type="text" />
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Model No.</label>
+        <input id="e-model" type="text" />
+      </div>
+      <div class="field">
+        <label>Location</label>
+        <input id="e-location" list="dl-location" type="text" />
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Min. qty (reorder alert)</label>
+        <input id="e-min" type="number" min="0" />
+      </div>
+      <div class="field">
+        <label>Unit cost</label>
+        <input id="e-cost" type="number" min="0" step="0.01" />
+      </div>
+    </div>
+    <div class="field">
+      <label>Supplier</label>
+      <input id="e-supplier" list="dl-supplier" type="text" />
+    </div>
+    <div class="field">
+      <label>Notes</label>
+      <textarea id="e-notes" rows="2"></textarea>
+    </div>
+    <div class="sub" style="margin:0 0 4px;">
+      Quantity isn't edited here &mdash; use the &minus;/&plus; or "set&hellip;" controls on the row.
+    </div>
+    <div class="modal-actions">
+      <button class="btn" id="cancelEdit">Cancel</button>
+      <button class="btn primary" id="submitEdit">Save changes</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="importModal">
+  <div class="modal">
+    <h2>Import results</h2>
+    <div class="import-summary" id="importSummary"></div>
+    <div class="modal-actions">
+      <button class="btn primary" id="closeImport">Done</button>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

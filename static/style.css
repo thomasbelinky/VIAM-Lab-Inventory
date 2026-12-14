@@ -1,0 +1,190 @@
+  :root {
+    --bg: #f7f7f8; --card: #ffffff; --border: #e3e3e6; --text: #1c1c1f;
+    --muted: #6b6b73; --accent: #2563eb; --accent-ink: #ffffff;
+    --danger: #dc2626; --ok: #16a34a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+  }
+  header {
+    padding: 20px 24px 8px; max-width: 1040px; margin: 0 auto;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+  .toolbar {
+    max-width: 1040px; margin: 0 auto 12px; padding: 0 24px;
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  }
+  #search {
+    flex: 1; min-width: 160px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+    font-size: 14px; background: var(--card);
+  }
+  .btn {
+    padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--card); cursor: pointer; font-size: 13px; white-space: nowrap;
+  }
+  .btn:hover { background: #f0f0f2; }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  main { max-width: 1040px; margin: 0 auto; padding: 0 24px 40px; }
+  .row {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 14px;
+    flex-wrap: wrap;
+  }
+  .thumb-wrap {
+    position: relative; width: 40px; height: 40px; flex-shrink: 0; border-radius: 8px;
+  }
+  .thumb {
+    width: 40px; height: 40px; border-radius: 8px; object-fit: cover; display: block;
+    border: 1px solid var(--border); background: #f0f0f2; cursor: pointer;
+  }
+  .thumb-btn {
+    width: 40px; height: 40px; border-radius: 8px; border: 1px dashed var(--border);
+    background: #fafafa; color: var(--muted); font-size: 16px; cursor: pointer;
+  }
+  /* Shared between list (.thumb-wrap) and grid (.gthumb-wrap) thumbnails:
+     click one to "arm" it, then Cmd+V/Ctrl+V pastes a copied image onto it. */
+  .thumb-wrap.armed, .gthumb-wrap.armed {
+    outline: 3px solid var(--accent); outline-offset: 2px;
+  }
+  .thumb-wrap.dragover, .gthumb-wrap.dragover {
+    outline: 3px dashed var(--accent); outline-offset: 2px;
+  }
+  .thumb-upload-btn {
+    position: absolute; top: -4px; right: -4px; width: 18px; height: 18px; border-radius: 50%;
+    background: rgba(20,20,23,0.75); color: #fff; border: 2px solid #fff; font-size: 10px;
+    line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity .15s;
+  }
+  .thumb-wrap:hover .thumb-upload-btn, .gthumb-wrap:hover .thumb-upload-btn { opacity: 1; }
+  .info { flex: 1; min-width: 180px; }
+  .name { font-weight: 600; font-size: 14px; }
+  .meta { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .qty {
+    font-size: 22px; font-weight: 700; min-width: 46px; text-align: center;
+    transition: color .15s;
+  }
+  .qty.pending { color: #d97706; }
+  .controls { display: flex; align-items: center; gap: 6px; }
+  .controls input[type=number] {
+    width: 56px; padding: 8px; border: 1px solid var(--border); border-radius: 6px; text-align: center;
+  }
+  button.step {
+    width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--border);
+    background: #fff; font-size: 16px; cursor: pointer; line-height: 1;
+  }
+  button.step.plus { color: var(--ok); }
+  button.step.minus { color: var(--danger); }
+  button.step:hover { background: #f0f0f2; }
+  .set-wrap { display: flex; align-items: center; gap: 4px; margin-left: 8px; }
+  .set-wrap input { width: 60px; padding: 8px; border: 1px solid var(--border); border-radius: 6px; text-align: center; }
+  .set-wrap button {
+    padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border);
+    background: #fff; font-size: 12px; cursor: pointer;
+  }
+  .edit-btn {
+    padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border);
+    background: #fff; font-size: 12px; cursor: pointer; margin-left: 8px; color: var(--muted);
+  }
+  .edit-btn:hover { background: #f0f0f2; color: var(--text); }
+
+  /* Bulk edit mode: +/- only change a local draft; nothing is sent until
+     "Apply all". Changed items get an amber outline and a +N / -N badge. */
+  .row.bulk-changed, .gcell.bulk-changed { border-color: #d97706; box-shadow: 0 0 0 1px #d97706 inset; }
+  .delta { font-size: 12px; font-weight: 700; min-width: 34px; text-align: center; color: #d97706; }
+  .delta:empty { display: none; }
+  .gdelta {
+    position: absolute; top: 6px; left: 6px; background: #d97706; color: #fff; font-size: 11px;
+    font-weight: 700; padding: 2px 7px; border-radius: 999px; display: none;
+  }
+  .gcell.bulk-changed .gdelta { display: block; }
+  #bulkBar {
+    position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--border);
+    padding: 12px 24px; display: none; align-items: center; justify-content: center; gap: 12px;
+    z-index: 5; box-shadow: 0 -4px 16px rgba(0,0,0,.06); flex-wrap: wrap;
+  }
+  #bulkBar.show { display: flex; }
+  #bulkSummary { font-size: 13px; color: var(--muted); }
+  .btn:disabled { opacity: .45; cursor: default; }
+  body.bulk-on main { padding-bottom: 90px; }
+  body.bulk-on #toast { bottom: 84px; }
+  #toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #1c1c1f; color: #fff; padding: 10px 16px; border-radius: 8px;
+    font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 90vw;
+  }
+  #toast.show { opacity: 1; }
+  #empty { color: var(--muted); font-size: 13px; padding: 20px; text-align: center; }
+
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.35); display: none;
+    align-items: center; justify-content: center; padding: 20px; z-index: 10;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: #fff; border-radius: 12px; padding: 20px; width: 100%; max-width: 480px;
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal h2 { margin: 0 0 14px; font-size: 16px; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .field input, .field textarea {
+    width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px;
+  }
+  .field-row { display: flex; gap: 10px; }
+  .field-row .field { flex: 1; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+  .import-summary { font-size: 13px; margin-top: 10px; line-height: 1.6; }
+  .import-summary .err { color: var(--danger); }
+  #photoFileInput, #importFileInput { display: none; }
+
+  .btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+  /* Quick (grid) view: each cell is a thumbnail with +/- and the qty overlaid
+     at the bottom center, plus a name label underneath. */
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+  }
+  .gcell {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .gthumb-wrap { position: relative; aspect-ratio: 1 / 1; background: #eef0f2; }
+  .gthumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gthumb-placeholder {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    font-size: 34px; color: #b9bcc2;
+  }
+  .gqty-bar {
+    position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(20,20,23,0.72); border-radius: 999px; padding: 4px 6px;
+  }
+  .gqty-bar button {
+    width: 24px; height: 24px; border-radius: 50%; border: none; background: rgba(255,255,255,0.16);
+    color: #fff; font-size: 15px; line-height: 1; cursor: pointer;
+  }
+  .gqty-bar button:hover { background: rgba(255,255,255,0.32); }
+  .gqty-num {
+    color: #fff; font-weight: 700; font-size: 13px; min-width: 22px; text-align: center;
+    cursor: pointer; transition: color .15s;
+  }
+  .gqty-num.pending { color: #fbbf24; }
+  .gname {
+    padding: 7px 8px 3px; font-size: 12px; font-weight: 600; text-align: center;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .gmeta {
+    padding: 0 8px 8px; font-size: 11px; color: var(--muted); text-align: center;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+
+/* "New version available" strip shown after a deploy. */
+#updateBanner {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: #1c1c1f; color: #fff;
+  padding: 8px 16px; font-size: 13px; text-align: center;
+}
+#updateBanner .btn { margin-left: 8px; padding: 4px 10px; color: var(--text); }
